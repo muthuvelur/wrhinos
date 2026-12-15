@@ -308,12 +308,24 @@
     var due = booked.reduce(function (a, b) { return a + b.depositDue; }, 0);
     var got = bookings.reduce(function (a, b) { return a + b.totals.confirmed; }, 0);
     var waitingPeople = bookings.filter(function (b) { return b.status === 'Waiting list'; }).reduce(function (a, b) { return a + placesFor(b); }, 0);
+    // Each box is a shortcut to the bookings behind its number.
     $('stats').innerHTML = [
-      [taken + ' / ' + current.places, 'Places taken' + (support ? ' · plus ' + support + ' support crew' : '')],
+      [taken + ' / ' + current.places, 'Places taken' + (support ? ' · plus ' + support + ' support crew' : ''), 'all'],
       [Math.max(0, current.places - taken), 'Places left'],
-      [waitingPeople, 'People waiting'],
-      current.depositAsked === false ? ['Not yet', 'Deposits asked for'] : [T.money(got) + ' / ' + T.money(due), 'Deposits checked'],
-    ].map(function (s) { return '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('');
+      [waitingPeople, 'People waiting', 'waiting'],
+      current.depositAsked === false ? ['Not yet', 'Deposits asked for'] : [T.money(got) + ' / ' + T.money(due), 'Deposits checked', 'check'],
+    ].map(function (s) {
+      return s[2] ? '<button type="button" data-f="' + s[2] + '"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span><span class="go">See who →</span></button>'
+        : '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#stats [data-f]'), function (b) {
+      b.addEventListener('click', function () {
+        filter = b.getAttribute('data-f');
+        $('search').value = '';
+        renderBookings();
+        $('filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
     $('filters').innerHTML = FILTERS.map(function (f) {
       var n = bookings.filter(f[2]).length;
       return '<button type="button" class="filter" data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + ' (' + n + ')</button>';

@@ -219,3 +219,9 @@ h4.sub{margin:4px 0 -6px; font-size:12px; letter-spacing:.06em; text-transform:u
 .booking .kv a{color:inherit}
 .spinner.small{width:13px; height:13px; border-width:2px; vertical-align:-2px; margin-right:4px}
 button:disabled{opacity:.75; cursor:progress}
+
+/* Summary boxes that open the matching bookings */
+.stats button{background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:10px 12px; font:inherit; color:inherit; text-align:left; cursor:pointer}
+.stats button:hover{border-color:var(--muted)}
+.stats .go{display:block; margin-top:4px; font-weight:700; text-decoration:underline}
+#filters{scroll-margin-top:72px}
